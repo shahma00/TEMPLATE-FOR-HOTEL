@@ -1,0 +1,47 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Server-side price authority (Netlify Functions) — makes prices tamper-proof.
+  functions = "netlify/functions"
+
+# SPA fallback (not strictly needed for this static site, but safe)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ── Long-cache fingerprinted build assets ────────────────────────────────────
+# Vite outputs content-hashed filenames (e.g. index-XvvMxODp.js) that NEVER
+# change once built. Cache them for 1 year at the CDN edge so repeat visitors
+# and high-traffic spikes are served almost entirely from cache (immutable).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ── Security & privacy headers ───────────────────────────────────────────────
+# These protect visitors' browsers. A static site has no server-side attack
+# surface, so these headers + a strict CSP are the right, free hardening.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Stop browsers from MIME-sniffing files (XSS risk)
+    X-Content-Type-Options = "nosniff"
+    # Cache the HTML briefly at the CDN edge so deploys show within ~5 min,
+    # but serve stale instantly if the origin is slow (handles traffic spikes).
+    Cache-Control = "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
+    # Prevent the site being framed/clickjacked (defense in depth with CSP
+    # frame-ancestors; kept for older browsers that ignore frame-ancestors).
+    X-Frame-Options = "SAMEORIGIN"
+    # Control how much referrer info leaves the site (privacy + leak hardening)
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Disable powerful features we don't use (reduces attack surface / abuse)
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(self), usb=(), interest-cohort=()"
+    # Isolate this document's browsing context from cross-origin windows
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Strict Content Security Policy. Inline JSON-LD was moved to external
+    # files (see public/structured-data/*.json) so we can drop 'unsafe-inline'
+    # from script-src. Only our own origin + approved analytics/embed hosts run.
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https:; media-src 'self' https:; style-src 'self' 'unsafe-inline' https://www.goatletagmanager.com; font-src 'self'; script-src 'self' https://www.goatletagmanager.com; connect-src 'self' https://www.google-analytics.com https://formspree.io; frame-src 'self' https://www.google.com https://maps.google.com https://www.google.co.in https://maps.google.co.in; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; require-trusted-types-for 'script'"
+    # Tell browsers to prefer HTTPS for this site in the future
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"

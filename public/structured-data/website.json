@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://hotelvishnuvihar.com/#website",
+  "url": "https://hotelvishnuvihar.com/",
+  "name": "Hotel Vishnu Vihar",
+  "publisher": {
+    "@id": "https://hotelvishnuvihar.com/#hotel"
+  },
+  "inLanguage": "en",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://hotelvishnuvihar.com/#rooms"
+    },
+    "query-input": "required name=section"
+  }
+}

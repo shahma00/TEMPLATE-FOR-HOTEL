@@ -1,0 +1,563 @@
+:root {
+  /* Taj-inspired luxury palette: warm ivory, espresso, refined gold */
+  --bg: #f6f1e7;
+  --bg-soft: #efe7d8;
+  --bg-deep: #1c1813;
+  --gold: #b08d4f;
+  --gold-light: #c9a86a;
+  --gold-deep: #8a6d39;
+  --ink: #211c15;
+  --cream: #f6f1e7;
+  --muted: #5f5648;
+  --line: rgba(33, 28, 21, 0.14);
+  --line-gold: rgba(176, 141, 79, 0.35);
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Jost', 'Helvetica Neue', system-ui, sans-serif;
+  --shadow: 0 30px 70px rgba(33, 28, 21, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Accessibility: visible keyboard focus for every interactive element.
+   Mouse users keep the clean look; keyboard users get a clear gold ring. */
+:focus-visible {
+  outline: 3px solid var(--gold, #b08d4f);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* Don't show the ring for mouse clicks on the skip-link target etc. */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Images: never overflow their container; reserve space to avoid CLS. */
+img {
+  max-width: 100%;
+}
+/* Videos: same overflow guard (hero background video especially). */
+video {
+  max-width: 100%;
+}
+/* Hero background video must fill its (overflow:hidden) container exactly so
+   the Ken Burns scale() never pushes past the viewport edge. */
+.hero-section video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Hero swipable image carousel */
+.hero-track { touch-action: pan-y; }
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  background: rgba(28, 24, 19, 0.35);
+  backdrop-filter: blur(6px);
+  color: var(--cream, #f6f1e7);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.hero-nav:hover { background: rgba(201, 162, 75, 0.85); color: #1c1813; }
+.hero-prev { left: 1.2rem; }
+.hero-next { right: 1.2rem; }
+@media (max-width: 640px) {
+  .hero-nav { width: 38px; height: 38px; font-size: 1.3rem; }
+  .hero-prev { left: 0.6rem; }
+  .hero-next { right: 0.6rem; }
+}
+/* Mobile rendering polish (premium cross-device consistency) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+a, button, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+/* Hero: subtle Ken Burns zoom for a smooth, premium feel.
+   Starts at 1.05 and eases to 1.12 — slow and cinematic, no jump. */
+@keyframes heroZoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.06); }
+}
+
+/* Respect users who prefer reduced motion: freeze the zoom. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section video { animation: none !important; transform: scale(1.05) !important; }
+}
+
+/* Hero full-viewport height with mobile dynamic-viewport fallback */
+.hero-section {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Accessibility: skip-to-content link (visible on focus) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  background: var(--gold, #b08d4f);
+  color: #1c1813;
+  padding: 0.7rem 1.1rem;
+  border-radius: 8px;
+  font-family: var(--font-sans, 'Jost', sans-serif);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.25s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #1c1813;
+}
+
+html {
+  scroll-behavior: auto;
+  position: relative;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Premium global polish */
+img { display: block; max-width: 100%; }
+::selection { background: var(--gold); color: #fff; }
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+.section { position: relative; }
+.container { position: relative; z-index: 1; }
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  font-size: 0.7rem;
+  color: var(--gold-deep);
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.eyebrow::after { transform: scaleX(-1); }
+
+.section {
+  position: relative;
+  padding: clamp(5rem, 12vh, 11rem) clamp(1.25rem, 6vw, 7rem);
+}
+/* refined gold hairline accent at the top of each section */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(120px, 18vw);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.5;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.gold-text {
+  background: linear-gradient(120deg, var(--gold-light), var(--gold), var(--gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 1.05rem 2.4rem;
+  border: 1px solid var(--gold);
+  color: var(--gold-deep);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.5s ease, border-color 0.5s ease;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, var(--gold), var(--gold-light));
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  z-index: -1;
+}
+.btn:hover {
+  color: #fff;
+  border-color: var(--gold);
+}
+.btn:hover::before {
+  transform: translateY(0);
+}
+.btn-solid {
+  background: linear-gradient(120deg, var(--gold), var(--gold-light));
+  color: #fff;
+  border: none;
+}
+.btn-solid::before {
+  background: var(--ink);
+}
+.btn-solid:hover {
+  color: var(--gold-light);
+}
+
+.divider {
+  width: 56px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.4rem 0;
+}
+.divider.center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+  z-index: 200;
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Premium heading flourish (serif + gold underline accent) ── */
+.section-title {
+  position: relative;
+  display: inline-block;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: 0.9rem;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 2px;
+}
+.section-title.center::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Premium card hover (lift + gold edge) ── */
+.lift {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+  will-change: transform;
+}
+.lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 40px 80px rgba(33, 28, 21, 0.18);
+  border-color: var(--line-gold) !important;
+}
+
+/* ── Trust ticker bar (marquee of USPs) ── */
+.trust-bar {
+  background: var(--bg-deep);
+  color: var(--cream);
+  overflow: hidden;
+  border-top: 1px solid rgba(201, 162, 75, 0.25);
+  border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+  padding: 0.85rem 0;
+}
+.trust-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker 32s linear infinite;
+}
+.trust-bar:hover .trust-track { animation-play-state: paused; }
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 2.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.82);
+}
+.trust-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176, 141, 79, 0.25);
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── Back-to-top button ── */
+.to-top {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 5.4rem;
+  z-index: 95;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-gold);
+  background: rgba(246, 241, 231, 0.9);
+  color: var(--gold-deep);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease, background 0.3s ease;
+}
+.to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.to-top:hover {
+  background: var(--gold);
+  color: #fff;
+}
+@media (max-width: 768px) {
+  /* Hide back-to-top on mobile — it overlaps the floating WhatsApp button,
+     and the mobile book bar already provides navigation. */
+  .to-top { display: none; }
+}
+
+/* ── Footer newsletter + social ── */
+.foot-social {
+  display: inline-flex;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+.foot-social a {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  color: rgba(246, 241, 231, 0.8);
+  transition: all 0.35s ease;
+}
+.foot-social a:hover {
+  background: var(--gold);
+  color: #1c1813;
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+.news-field {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  max-width: 320px;
+}
+.news-field input {
+  flex: 1;
+  background: rgba(246, 241, 231, 0.06);
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  color: var(--cream);
+  padding: 0.7rem 0.9rem;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+.news-field input::placeholder { color: rgba(246, 241, 231, 0.45); }
+.news-field button {
+  background: linear-gradient(120deg, var(--gold), var(--gold-light));
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+.news-field button:hover { filter: brightness(1.1); }
+.news-note { font-size: 0.72rem; color: var(--gold-light); margin-top: 0.5rem; min-height: 1rem; }
+
+/* ── Footer "Designed by" credit ── */
+.designed-by {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: rgba(246, 241, 231, 0.5);
+  text-transform: none;
+  padding-right: clamp(0.5rem, 2vw, 2.5rem);
+}
+.designed-by em {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+}
+
+/* ── Est. badge ── */
+.est-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.est-badge strong {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+
+/* ── Footer payment methods strip ── */
+.pay-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(201, 162, 75, 0.2);
+}
+.pay-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.6);
+  flex: none;
+}
+.pay-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.pay-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 0.5rem;
+  border-radius: 5px;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.pay-badge img {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  .pay-strip { gap: 0.7rem; }
+  .pay-label { width: 100%; }
+  .pay-badge { height: 28px; padding: 0 0.4rem; }
+  .pay-badge img { height: 18px; }
+}

@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  "@id": "https://hotelvishnuvihar.com/#hotel",
+  "name": "Hotel Vishnu Vihar",
+  "review": [
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "author": { "@type": "Person", "name": "Uday T." }, "reviewBody": "Stay was very good along with location, facilities, safety and delicious food. Overall it was a very pleasant stay." },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "author": { "@type": "Person", "name": "Hemant J." }, "reviewBody": "Great place to stay complemented by good food. The place is very open and airy with a large lawn to relax." },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "4", "bestRating": "5" }, "author": { "@type": "Person", "name": "Rifat E." }, "reviewBody": "Good space for parking, staff are well mannered, and the food is delicious. Convenient location close to the main attractions." }
+  ],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.2", "reviewCount": "2262", "bestRating": "5" }
+}

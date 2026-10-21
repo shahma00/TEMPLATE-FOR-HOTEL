@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://hotelvishnuvihar.com/</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://hotelvishnuvihar.com/optimized/hero-1.webp</image:loc>
+      <image:title>Hotel Vishnu Vihar — Comfortable Stay in Gaya, Bihar</image:title>
+      <image:caption>Comfortable rooms and banquet halls at Hotel Vishnu Vihar, Gaya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hotelvishnuvihar.com/optimized/rooms/deluxe-opt.webp</image:loc>
+      <image:title>Deluxe King Room AC</image:title>
+      <image:caption>Elegant Deluxe King Room at Hotel Vishnu Vihar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hotelvishnuvihar.com/optimized/rooms/suite-opt.webp</image:loc>
+      <image:title>Suite Room AC</image:title>
+      <image:caption>Spacious Suite Room with private balcony</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hotelvishnuvihar.com/optimized/event-wedding.jpg</image:loc>
+      <image:title>Wedding Venue</image:title>
+      <image:caption>Regal banquet hall for weddings at Hotel Vishnu Vihar</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hotelvishnuvihar.com/privacy-policy.html</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://hotelvishnuvihar.com/terms.html</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://hotelvishnuvihar.com/refund-policy.html</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

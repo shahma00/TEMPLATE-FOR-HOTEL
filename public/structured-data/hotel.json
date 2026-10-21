@@ -1,0 +1,125 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Hotel",
+    "LocalBusiness"
+  ],
+  "@id": "https://hotelvishnuvihar.com/#hotel",
+  "name": "Hotel Vishnu Vihar",
+  "alternateName": "Hotel Vishnu Vihar Gaya",
+  "description": "A comfortable, well-appointed hotel in Gaya, Bihar. Spacious AC rooms, on-site multi-cuisine restaurant, banquet halls & free parking — close to Vishnupad Temple and Gaya Junction.",
+  "url": "https://hotelvishnuvihar.com/",
+  "image": [
+    "https://hotelvishnuvihar.com/og-image.png",
+    "https://hotelvishnuvihar.com/optimized/hero-1.webp",
+    "https://hotelvishnuvihar.com/optimized/rooms/deluxe-opt.webp"
+  ],
+  "logo": "https://hotelvishnuvihar.com/logo.png",
+  "telephone": "+91-631 222 0000",
+  "email": "info@hotelvishnuvihar.com",
+  "priceRange": "₹₹",
+  "currenciesAccepted": "INR",
+  "paymentAccepted": "Cash, Credit Card, Debit Card, UPI, Net Banking",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Behind Circuit House, Chanakyapuri Colony, Housing Board Colony",
+    "addressLocality": "Gaya",
+    "addressRegion": "Bihar",
+    "postalCode": "823001",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 24.7880101,
+    "longitude": 84.9914325
+  },
+  "areaServed": [
+    "Gaya",
+    "Bihar"
+  ],
+  "touristType": [
+    "Leisure",
+    "Business",
+    "Wedding"
+  ],
+  "checkinTime": "12:00",
+  "checkoutTime": "11:00",
+  "numberOfRooms": 60,
+  "starRating": {
+    "@type": "Rating",
+    "ratingValue": "4.2",
+    "bestRating": "5"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.2",
+    "reviewCount": "2262",
+    "bestRating": "5"
+  },
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Free Wi-Fi",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Restaurant",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Banquet Hall",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Wedding Venue",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "24/7 Front Desk",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Room Service",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Free Parking",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Air Conditioning",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Airport Shuttle",
+      "value": true
+    }
+  ],
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://hotelvishnuvihar.com/#reservation",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    },
+    "result": {
+      "@type": "Reservation",
+      "name": "Room Reservation"
+    }
+  },
+  "sameAs": [
+    "https://www.google.com/maps/place/?q=Hotel+Template",
+    "https://wa.me/000000000000"
+  ]
+}

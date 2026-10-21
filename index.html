@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Client-side CSP fallback. On Netlify the server _headers/netlify.toml
+         CSP applies; on static hosts like Surge (which don't serve custom
+         response headers on the free plan) this meta still enforces the core
+         policy in the browser. Note: meta CSP cannot set frame-ancestors or
+         report-only, but covers script/img/style/connect/frame sourcing. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; media-src 'self' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self' https://www.google-analytics.com https://formspree.io; frame-src 'self' https://www.google.com https://maps.google.com https://www.google.co.in https://maps.google.co.in; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
+    <link rel="mask-icon" href="/favicon.svg" color="#c9a24b" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Hotel" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Hotel Vishnu Vihar — a tranquil, comfortable hotel in Gaya, Bihar. Spacious AC rooms, on-site multi-cuisine restaurant, banquet halls & free parking. Close to Vishnupad Temple & Gaya Junction. Rated 4.2/5 by 2,200+ guests." />
+    <meta name="keywords" content="hotel Gaya, hotels in Gaya Bihar, Hotel Vishnu Vihar Gaya, rooms near Vishnupad Temple, stay near Gaya Junction, banquet hall Gaya, wedding venue Gaya, best hotel Gaya Bihar, budget hotel Gaya, AC rooms Gaya, Bodhgaya stay, pilgrimage hotel Gaya" />
+    <meta name="author" content="Hotel Vishnu Vihar" />
+    <meta name="theme-color" content="#1c1813" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="" />
+    <link rel="canonical" href="https://hotelvishnuvihar.com/" />
+    <link rel="alternate" hreflang="en" href="https://hotelvishnuvihar.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://hotelvishnuvihar.com/" />
+
+    <!-- Self-hosted fonts (no external dependency) -->
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+
+    <!-- Preload first hero slide for instant first paint -->
+    <link rel="preload" as="image" href="/optimized/hero-1.webp" fetchpriority="high" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hotel Vishnu Vihar" />
+    <meta property="og:title" content="Hotel Vishnu Vihar — Comfortable Stay in Gaya, Bihar" />
+    <meta property="og:description" content="Hotel Vishnu Vihar — a tranquil, comfortable hotel in Gaya, Bihar. Spacious AC rooms, on-site multi-cuisine restaurant, banquet halls & free parking. Close to Vishnupad Temple & Gaya Junction. Rated 4.2/5 by 2,200+ guests." />
+    <meta property="og:url" content="https://hotelvishnuvihar.com/" />
+    <meta property="og:image" content="https://hotelvishnuvihar.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://hotelvishnuvihar.com/og-image.png" />
+    <meta property="og:image:alt" content="Hotel Vishnu Vihar — luxury hotel" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hotel Vishnu Vihar — Comfortable Stay in Gaya, Bihar" />
+    <meta name="twitter:description" content="Hotel Vishnu Vihar — a tranquil, comfortable hotel in Gaya, Bihar. Spacious AC rooms, on-site multi-cuisine restaurant, banquet halls & free parking. Close to Vishnupad Temple & Gaya Junction. Rated 4.2/5 by 2,200+ guests." />
+    <meta name="twitter:image" content="https://hotelvishnuvihar.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Hotel Vishnu Vihar — luxury hotel" />
+
+    <title>Hotel Vishnu Vihar — Comfortable Stay in Gaya, Bihar</title>
+
+    <!-- JSON-LD: structured data externalised to avoid inline scripts (CSP).
+         Each file is referenced via <link rel="alternate"> so crawlers still
+         pick them up while we keep script-src free of 'unsafe-inline'. -->
+    <link rel="alternate" type="application/ld+json" href="/structured-data/hotel.json" />
+    <link rel="alternate" type="application/ld+json" href="/structured-data/website.json" />
+    <link rel="alternate" type="application/ld+json" href="/structured-data/breadcrumb.json" />
+    <link rel="alternate" type="application/ld+json" href="/structured-data/faq.json" />
+    <link rel="alternate" type="application/ld+json" href="/structured-data/reviews.json" />
+
+    <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
+  </head>
+  <body>
+    <a href="#home" class="skip-link">Skip to content</a>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

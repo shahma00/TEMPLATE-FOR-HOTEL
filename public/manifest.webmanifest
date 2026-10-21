@@ -1,0 +1,32 @@
+{
+  "name": "Hotel Vishnu Vihar — Luxury Hotel",
+  "short_name": "Hotel Vishnu",
+  "description": "Hotel Vishnu Vihar — a tranquil, comfortable hotel in Gaya, Bihar. Spacious AC rooms, on-site multi-cuisine restaurant, banquet halls & free parking. Close to Vishnupad Temple & Gaya Junction. Rated 4.2/5 by 2,200+ guests.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1c1813",
+  "theme_color": "#1c1813",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": [
+    "travel",
+    "hotels",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
